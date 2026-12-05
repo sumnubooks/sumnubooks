@@ -11,7 +11,12 @@ window.SUMNU_DATA={
       "audiobookPrice": "$22.99",
       "epubUrl": "ebooks/a-penny-for-my-thoughts.epub",
       "cover": "images/books/a-penny-for-my-thoughts-ebook-20261024.webp",
-      "buyUrl": "https://www.amazon.com/dp/B01BCUD66G?utm_source=sumnubooks&utm_medium=site&utm_campaign=a-penny-for-my-thoughts"
+      "buyUrl": "https://www.amazon.com/dp/B01BCUD66G?utm_source=sumnubooks&utm_medium=site&utm_campaign=a-penny-for-my-thoughts",
+      "relatedLinks": [
+        { "href": "books.html#book29", "label": "Book 1 (Author's Cut): A Penny For My Thoughts: The Author's Cut" },
+        { "href": "books.html#book15", "label": "Book 2: Another Penny" },
+        { "href": "books.html#book34", "label": "Book 3: Genesis" }
+      ]
     },
     {
       "id": "book2",
@@ -164,7 +169,12 @@ window.SUMNU_DATA={
       "genre": "Street Lit",
       "formats": ["Paperback", "Kindle"],
       "cover": "images/books/book15.jpg",
-      "buyUrl": "https://www.amazon.com/dp/B0F85JM3TL?utm_source=sumnubooks&utm_medium=site&utm_campaign=another-penny"
+      "buyUrl": "https://www.amazon.com/dp/B0F85JM3TL?utm_source=sumnubooks&utm_medium=site&utm_campaign=another-penny",
+      "relatedLinks": [
+        { "href": "books.html#book1", "label": "Book 1: A Penny For My Thoughts" },
+        { "href": "books.html#book29", "label": "Book 1 (Author's Cut): A Penny For My Thoughts: The Author's Cut" },
+        { "href": "books.html#book34", "label": "Book 3: Genesis" }
+      ]
     },
     {
       "id": "book16",
@@ -354,7 +364,12 @@ window.SUMNU_DATA={
           "audiobookUrl": "audiobook.html?slug=penny-authors-cut",
           "audiobookPrice": "$22.99",
           "buyUrl": "https://payhip.com/b/qfwKu?utm_source=sumnubooks&utm_medium=site&utm_campaign=penny-authors-cut",
-          "buyLabel": "💳 Buy eBook"
+          "buyLabel": "💳 Buy eBook",
+          "relatedLinks": [
+            { "href": "books.html#book1", "label": "Book 1 (original): A Penny For My Thoughts" },
+            { "href": "books.html#book15", "label": "Book 2: Another Penny" },
+            { "href": "books.html#book34", "label": "Book 3: Genesis" }
+          ]
         },
     {
       "id": "book30",
@@ -421,6 +436,28 @@ window.SUMNU_DATA={
       "relatedLinks": [
         { "href": "books.html#book31", "label": "Book 1: Here... Eat This!" },
         { "href": "books.html#book32", "label": "Book 2: Here... Drink This! The Couch Sessions" }
+      ]
+    },
+    {
+      "id": "book34",
+      "title": "Genesis",
+      "shortTitle": "Genesis",
+      "alt": "Genesis by E. D. Lewis cover",
+      "tagline": "The future can't make children anymore. So it's coming for theirs.",
+      "desc": "The future can't make children anymore. So it's coming for theirs.\n\nEighteen years ago, a woman with stars in her chest climbed into a lighthouse lens and rang thirty-one stolen children like a bell. They were hidden, quieted and scattered across the Pacific Northwest. They grew up never knowing what they were.\n\nNow someone is killing the people who love them.\n\nOn a rain-soaked night in Seattle, a young woman with impossible green eyes walks out of the dark and says one word to a rookie cop: Jordan. Her name is Lily. She is his sister, born a thousand years from now, and she has come to warn him that the door has been rebuilt.\n\nA dying future wants its children back. To survive, Jordan, Lily and their family must wake all thirty-one before the hunters find them. And Lily is carrying a secret that could save them all or cost them everything.\n\nIn the explosive final book of the Penny series, the past and the future collide, and the only way to end the hunt is to choose.\n\nSome doors only open once.",
+      "price": "$4.99",
+      "genre": "Thriller",
+      "seriesLine": "Penny Series, Book Three",
+      "formats": ["EPUB"],
+      "cover": "images/books/genesis-ebook-20261204.webp",
+      "epubUrl": "ebooks/genesis-sample.epub",
+      "readLabel": "📖 Read Sample",
+      "buyUrl": "https://payhip.com/b/4L9Jv?utm_source=sumnubooks&utm_medium=site&utm_campaign=genesis",
+      "buyLabel": "💳 Buy eBook",
+      "relatedLinks": [
+        { "href": "books.html#book1", "label": "Book 1: A Penny For My Thoughts" },
+        { "href": "books.html#book29", "label": "Book 1 (Author's Cut): A Penny For My Thoughts: The Author's Cut" },
+        { "href": "books.html#book15", "label": "Book 2: Another Penny" }
       ]
     },
     {
