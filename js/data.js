@@ -29,7 +29,10 @@ window.SUMNU_DATA={
       "audiobookUrl": "audiobooks.html#ab2",
       "audiobookPrice": "$10.99",
       "cover": "images/books/unplugged-20261030.jpg",
-      "buyUrl": "https://www.amazon.com/dp/B0F8KT2LJM?utm_source=sumnubooks&utm_medium=site&utm_campaign=unplugged"
+      "buyUrl": "https://www.amazon.com/dp/B0F8KT2LJM?utm_source=sumnubooks&utm_medium=site&utm_campaign=unplugged",
+      "audiobookStoreLinks": [
+        { "href": "https://www.barnesandnoble.com/w/unplugged-e-d-lewis/1151504907?utm_source=sumnubooks&utm_medium=site&utm_campaign=unplugged", "label": "🎧 Audiobook at Barnes & Noble" }
+      ]
     },
     {
       "id": "book3",
@@ -42,7 +45,11 @@ window.SUMNU_DATA={
       "audiobookUrl": "audiobook.html?slug=the-jailhouse-lawyer",
       "audiobookPrice": "$22.99",
       "buyUrl": "https://payhip.com/b/xORP3?utm_source=sumnubooks&utm_medium=site&utm_campaign=the-jailhouse-lawyer",
-      "buyLabel": "💳 Buy eBook"
+      "buyLabel": "💳 Buy eBook",
+      "audiobookStoreLinks": [
+        { "href": "https://www.barnesandnoble.com/w/the-jailhouse-lawyer-e-d-lewis/1151504906?utm_source=sumnubooks&utm_medium=site&utm_campaign=the-jailhouse-lawyer", "label": "🎧 Audiobook at Barnes & Noble" },
+        { "href": "https://www.everand.com/audiobook/1082427754/The-Jailhouse-Lawyer?utm_source=sumnubooks&utm_medium=site&utm_campaign=the-jailhouse-lawyer", "label": "🎧 Audiobook on Everand" }
+      ]
     },
     {
       "id": "book4",
@@ -53,7 +60,10 @@ window.SUMNU_DATA={
       "genre": "Urban Fiction",
       "formats": ["Paperback", "Kindle"],
       "cover": "images/covers-tall/chandra-20261113.webp",
-      "buyUrl": "https://www.amazon.com/dp/B0DFTZ1BJG?utm_source=sumnubooks&utm_medium=site&utm_campaign=chandra"
+      "buyUrl": "https://www.amazon.com/dp/B0DFTZ1BJG?utm_source=sumnubooks&utm_medium=site&utm_campaign=chandra",
+      "audiobookStoreLinks": [
+        { "href": "https://www.barnesandnoble.com/w/chandra-e-d-lewis/1151716393?utm_source=sumnubooks&utm_medium=site&utm_campaign=chandra", "label": "🎧 Audiobook at Barnes & Noble" }
+      ]
     },
     {
       "id": "book5",
@@ -83,7 +93,10 @@ window.SUMNU_DATA={
       "genre": "Sci-Fi",
       "formats": ["Paperback", "Kindle"],
       "cover": "images/books/book7-20261029.jpg",
-      "buyUrl": "https://www.amazon.com/dp/B0F7GXVX5T?utm_source=sumnubooks&utm_medium=site&utm_campaign=the-echo-origins"
+      "buyUrl": "https://www.amazon.com/dp/B0F7GXVX5T?utm_source=sumnubooks&utm_medium=site&utm_campaign=the-echo-origins",
+      "audiobookStoreLinks": [
+        { "href": "https://www.barnesandnoble.com/w/the-echo-e-d-lewis/1151777275?utm_source=sumnubooks&utm_medium=site&utm_campaign=the-echo-origins", "label": "🎧 Audiobook at Barnes & Noble" }
+      ]
     },
     {
       "id": "book8",
@@ -227,7 +240,10 @@ window.SUMNU_DATA={
       "genre": "Relationships",
       "formats": ["Kindle"],
       "cover": "images/books/book20-secure-relationship-20261031.jpg",
-      "buyUrl": "https://www.amazon.com/dp/B0F3CRQQYB?utm_source=sumnubooks&utm_medium=site&utm_campaign=a-secure-relationship"
+      "buyUrl": "https://www.amazon.com/dp/B0F3CRQQYB?utm_source=sumnubooks&utm_medium=site&utm_campaign=a-secure-relationship",
+      "audiobookStoreLinks": [
+        { "href": "https://books.apple.com/us/audiobook/the-secure-relationship-a-womans-handbook/id6841393291?utm_source=sumnubooks&utm_medium=site&utm_campaign=a-secure-relationship", "label": "🎧 Audiobook on Apple Books" }
+      ]
     },
     {
       "id": "book21",
@@ -384,7 +400,10 @@ window.SUMNU_DATA={
       "comingSoon": true,
       "audiobookUrl": "audiobook.html?slug=pollen-in-the-air",
       "audiobookPrice": "$12.99",
-      "audiobookBuyUrl": "https://payhip.com/b/adp84?utm_source=sumnubooks&utm_medium=site&utm_campaign=pollen-in-the-air"
+      "audiobookBuyUrl": "https://payhip.com/b/adp84?utm_source=sumnubooks&utm_medium=site&utm_campaign=pollen-in-the-air",
+      "audiobookStoreLinks": [
+        { "href": "https://books.apple.com/us/audiobook/pollen-in-the-air/id6841393834?utm_source=sumnubooks&utm_medium=site&utm_campaign=pollen-in-the-air", "label": "🎧 Audiobook on Apple Books" }
+      ]
     },
     {
       "id": "book31",
