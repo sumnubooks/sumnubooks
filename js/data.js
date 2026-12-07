@@ -422,6 +422,22 @@ window.SUMNU_DATA={
         { "href": "books.html#book31", "label": "Book 1: Here... Eat This!" },
         { "href": "books.html#book32", "label": "Book 2: Here... Drink This! The Couch Sessions" }
       ]
+    },
+    {
+      "id": "book35",
+      "title": "The Invisible Hands",
+      "shortTitle": "The Invisible Hands",
+      "alt": "The Invisible Hands by E. D. Lewis cover",
+      "tagline": "They didn't need to conquer America. They only needed America to elect them.",
+      "desc": "He never campaigned. He never gave a speech. And he won.\n\nWhen Malek, an orphan with no family, no money and no political history, becomes mayor of Garville, Washington, the city is stunned. The man most stunned is the incumbent he beat. Convinced the election was stolen, the former mayor pushes for an investigation, but he can’t prove a thing.\n\nMalek knows the truth. He didn’t win the election; it was handed to him. A shadow organization called PHANTOM picked him and put him in office, and to keep him in line it staged a murder and framed him for it. Now every decision he makes is theirs.\n\nA determined detective starts pulling at the threads. The investigator assigned to help has secrets of his own, though, buried in a past PHANTOM knows all about. Every lead points the wrong way, and every answer opens a darker question.\n\nIn Garville, power doesn’t belong to the people. It belongs to the hands no one can see.",
+      "price": "$6.99",
+      "genre": "Thriller",
+      "formats": ["EPUB"],
+      "cover": "images/books/the-invisible-hands-ebook-20261206.webp",
+      "epubUrl": "ebooks/the-invisible-hands-sample.epub",
+      "readLabel": "📖 Read Sample",
+      "buyUrl": "https://payhip.com/b/L76ry?utm_source=sumnubooks&utm_medium=site&utm_campaign=the-invisible-hands",
+      "buyLabel": "💳 Buy eBook"
     }
   ],
   "albums": [
