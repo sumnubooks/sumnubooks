@@ -132,6 +132,7 @@
               ${audiobookBtn}
               ${b.paperbackUrl && !b.comingSoon ? `<a class="btn btn-secondary btn-small" href="${escapeHtml(b.paperbackUrl)}" target="_blank" rel="noopener">📕 Paperback${b.paperbackPrice ? ' ' + escapeHtml(b.paperbackPrice) : ''}</a>` : ''}
               ${b.audiobookBuyUrl ? `<a class="btn btn-primary btn-small" href="${escapeHtml(b.audiobookBuyUrl)}" target="_blank" rel="noopener">🎧 Buy Audiobook${b.audiobookPrice ? ' ' + escapeHtml(b.audiobookPrice) : ''}</a>` : (b.comingSoon ? '<span class="btn btn-primary btn-small" aria-disabled="true" style="opacity:.55;cursor:not-allowed;" title="Coming soon">🔜 Coming soon</span>' : `<a class="btn btn-primary btn-small" href="${b.buyUrl}" target="_blank" rel="noopener">${escapeHtml(b.buyLabel || '🛒 Buy on Amazon')}</a>`)}
+              ${b.kindleUrl ? `<a class="btn btn-primary btn-small" href="${escapeHtml(b.kindleUrl)}" target="_blank" rel="noopener">🛒 Buy on Amazon</a>` : ''}
             </div>
 ${b.audioSample ? `            <div style="display:none; margin-top:10px;" data-audio-wrap="${b.id}">
               <audio controls preload="none">
