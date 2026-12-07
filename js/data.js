@@ -454,6 +454,7 @@ window.SUMNU_DATA={
       "readLabel": "📖 Read Sample",
       "buyUrl": "https://payhip.com/b/4L9Jv?utm_source=sumnubooks&utm_medium=site&utm_campaign=genesis",
       "buyLabel": "💳 Buy eBook",
+      "kindleUrl": "https://www.amazon.com/dp/B0HTKC9J3V?utm_source=sumnubooks&utm_medium=site&utm_campaign=genesis",
       "relatedLinks": [
         { "href": "books.html#book1", "label": "Book 1: A Penny For My Thoughts" },
         { "href": "books.html#book29", "label": "Book 1 (Author's Cut): A Penny For My Thoughts: The Author's Cut" },
