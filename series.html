@@ -672,6 +672,9 @@
     font-size: .78rem; font-weight: 800; letter-spacing: .04em;
     text-decoration: none;
   }
+  /* Other stores (Apple / Barnes & Noble / Everand) under the Payhip buy bar */
+  .buy-store-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .buy-bar-extra .buy-btn-store { flex: 1 1 140px; min-height: 44px; font-size: 16px; letter-spacing: .01em; text-align: center; line-height: 1.25; padding: 8px 12px; white-space: normal; }
 
   /* Divider */
   .divider {
@@ -863,6 +866,9 @@
       cover: 'images/covers-square/before-our-water-breaks-20261104.webp',
       freeCount: 2,
       payhip: 'https://payhip.com/b/BL9JG?utm_source=sumnubooks&utm_medium=site&utm_campaign=before-our-water-breaks',
+      storeLinks: [
+        { href: 'https://www.barnesandnoble.com/w/before-our-water-breaks-e-d-lewis/1151461050?utm_source=sumnubooks&utm_medium=site&utm_campaign=before-our-water-breaks', label: '🎧 Audiobook at Barnes & Noble' }
+      ],
       price: '0',
       buyLabel: 'Get it free',
       priceLabel: 'Free',
@@ -890,6 +896,9 @@
       cover: 'images/covers-square/other-man-20261105b.jpg',
       freeCount: 2,
       payhip: 'https://payhip.com/b/eS05k?utm_source=sumnubooks&utm_medium=site&utm_campaign=other-man',
+      storeLinks: [
+        { href: 'https://www.everand.com/audiobook/1080230441/Other-Man?utm_source=sumnubooks&utm_medium=site&utm_campaign=other-man', label: '🎧 Audiobook on Everand' }
+      ],
       price: '10.99',
       unit: 'Episode',
       chapters: Array.from({length:8}, (_,i) => `Episode ${i+1}`),
@@ -1002,6 +1011,12 @@
         if (!l || !l.href || !l.label) return;
         parts.push('<div class="related-line"><a href="' + esc(l.href) + '">' + esc(l.label) + '</a></div>');
       });
+      const stores = (cfg.storeLinks || []).filter((l) => l && l.href && l.label);
+      if (stores.length) {
+        parts.push('<div class="buy-store-row">' + stores.map((l) =>
+          '<a class="buy-btn-secondary buy-btn-store" href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>'
+        ).join('') + '</div>');
+      }
       if (cfg.bundleUrl) {
         const label = cfg.bundleLabel || ('Bundle all three audiobooks ' + (cfg.bundlePrice || '$15.99'));
         parts.push('<a class="buy-btn-secondary" href="' + esc(cfg.bundleUrl) + '" target="_blank" rel="noopener">' + esc(label) + '</a>');
