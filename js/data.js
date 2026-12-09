@@ -494,7 +494,10 @@ window.SUMNU_DATA={
       "epubUrl": "ebooks/the-invisible-hands-sample.epub",
       "readLabel": "📖 Read Sample",
       "buyUrl": "https://payhip.com/b/L76ry?utm_source=sumnubooks&utm_medium=site&utm_campaign=the-invisible-hands",
-      "buyLabel": "💳 Buy eBook"
+      "buyLabel": "💳 Buy eBook",
+      "ebookStoreLinks": [
+        { "href": "https://books2read.com/u/2XL7X7?utm_source=sumnubooks&utm_medium=site&utm_campaign=the-invisible-hands", "label": "📚 eBook at other stores" }
+      ]
     }
   ],
   "albums": [
