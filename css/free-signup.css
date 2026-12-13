@@ -1,0 +1,11 @@
+/* Free Still Pimpin Book 1 sign-up box (Payhip embed). Mobile-first: 16px text, 48px tap target. */
+.free-signup{margin:0 auto;max-width:640px;padding:20px 18px;border-radius:16px;background:rgba(212,168,67,.08);border:1px solid rgba(212,168,67,.35);text-align:center;box-sizing:border-box}
+.free-signup[hidden]{display:none}
+.free-signup__eyebrow{font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#d4a843;margin:0 0 6px}
+.free-signup__title{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;font-weight:700;line-height:1.2;color:#fff;margin:0 0 8px}
+.free-signup__text{font-size:16px;line-height:1.5;color:rgba(255,255,255,.82);margin:0 0 14px}
+.free-signup__btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:44px;max-width:100%;padding:12px 26px;border-radius:999px;border:0;background:linear-gradient(135deg,#f0c060,#d4a843,#c8902a);color:#0a0c16;font-size:16px;font-weight:800;letter-spacing:.02em;text-decoration:none;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.free-signup__btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.free-signup__fine{font-size:16px;line-height:1.45;color:rgba(255,255,255,.7);margin:12px 0 0}
+.free-signup-band{padding:20px 0 4px}
+.free-signup-band .container{padding-left:16px;padding-right:16px}

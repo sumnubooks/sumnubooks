@@ -247,6 +247,7 @@
   }
   </style>
   <link href="css/mobile.css" rel="stylesheet"/>
+<link href="css/free-signup.css" rel="stylesheet"/>
 <script src="/js/analytics.js" defer></script>
 </head>
 <body>
@@ -286,6 +287,7 @@
       <a class="buy-btn" id="buyBtn" href="#" target="_blank" rel="noopener">Buy</a>
     </div>
     <div class="buy-bar-extra" id="buyBarExtra" hidden></div>
+    <div class="free-signup" id="freeSignupBook" data-free-signup="book" style="margin:12px auto 0;width:calc(100% - 36px)" hidden></div>
 
     <div class="divider"></div>
 
@@ -992,6 +994,8 @@
       buyBar.classList.add('coming-soon');
     }
     fillBuyExtras(book);
+    // Free Book 1 email box (Still Pimpin Book 1 only)
+    (function () { var fs = document.getElementById('freeSignupBook'); if (fs) fs.hidden = (book.slug !== 'still-pimpin'); })();
 
     document.getElementById('trackSeries').textContent = book.shortTitle || book.title;
     if (hasSample) {
@@ -1204,6 +1208,7 @@
   </script>
 
   <script src="js/share.js" defer></script>
+  <script src="js/free-signup.js" defer></script>
   <script src="js/animations.js"></script>
 <script src="js/mobile-nav.js" defer></script>
 </body>
