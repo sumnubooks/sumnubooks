@@ -16,9 +16,19 @@
       '<p class="free-signup__eyebrow">Free audiobook</p>' +
       '<h2 class="free-signup__title">Get Still Pimpin Book 1 free</h2>' +
       '<p class="free-signup__text">Enter your email and the full audiobook is yours to download, about 10 hours. You will also get news about the Still Pimpin Saga.</p>' +
-      '<a class="free-signup__btn payhip-buy-button" data-theme="none" data-product="' + PRODUCT + '" href="' + url(where) + '">Get Book 1 free</a>' +
+      '<a class="free-signup__btn payhip-buy-button" data-theme="none" data-product="' + PRODUCT + '" href="' + url(where) + '" target="_blank" rel="noopener">Get Book 1 free</a>' +
       '<p class="free-signup__fine">Free download, no payment needed. Adult fiction, 18+. Unsubscribe anytime.</p>';
-    loadPayhip();
+    watch(host);
+  }
+  // Load Payhip's script only when the box is about to be seen (keeps the home page fast).
+  function watch(host) {
+    if (!('IntersectionObserver' in window)) { loadPayhip(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) { io.disconnect(); loadPayhip(); return; }
+      }
+    }, { rootMargin: '600px 0px' });
+    io.observe(host);
   }
   var loaded = false;
   function loadPayhip() {
