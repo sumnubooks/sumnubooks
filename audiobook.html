@@ -131,6 +131,8 @@
   /* 44px tap targets for the Book One/Two link and the bundle button (mobile-first rule) */
   .buy-bar-extra .related-line a { display: inline-flex; align-items: center; min-height: 44px; }
   .buy-bar-extra a.buy-btn-secondary { min-height: 44px; }
+  .next-book-link { margin: 10px 18px 0; text-align: center; }
+  .next-book-link a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: var(--gold, #d4a843); font-weight: 700; text-decoration: underline; font-size: .95rem; }
   .buy-bar-extra .bundle-note { font-size: 16px; color: rgba(255,255,255,.72); margin-top: -2px; }
   .buy-bar-extra .buy-btn-secondary {
     display: inline-flex; align-items: center; justify-content: center;
@@ -288,6 +290,7 @@
     </div>
     <div class="buy-bar-extra" id="buyBarExtra" hidden></div>
     <div class="free-signup" id="freeSignupBook" data-free-signup="book" style="margin:12px auto 0;width:calc(100% - 36px)" hidden></div>
+    <div class="next-book-link" id="nextBookLink" hidden></div>
 
     <div class="divider"></div>
 
@@ -794,8 +797,8 @@
         { href: 'audiobook.html?slug=the-water-has-broken', label: 'Book Three: The Water Has Broken $10.99' }
       ],
       bundleUrl: 'https://payhip.com/b/uIeXP?utm_source=sumnubooks&utm_medium=site&utm_campaign=after-our-water-breaks',
-      bundlePrice: '$15.99',
-      bundleLabel: 'Bundle all three audiobooks $15.99',
+      bundlePrice: '$15',
+      bundleLabel: 'Bundle all three audiobooks $15',
       bundleNote: 'Includes all three: Before Our Water Breaks, After Our Water Breaks and The Water Has Broken.',
       items: []
     },
@@ -819,8 +822,8 @@
         { href: 'audiobook.html?slug=after-our-water-breaks', label: 'Book Two: After Our Water Breaks $10.99' }
       ],
       bundleUrl: 'https://payhip.com/b/uIeXP?utm_source=sumnubooks&utm_medium=site&utm_campaign=the-water-has-broken',
-      bundlePrice: '$15.99',
-      bundleLabel: 'Bundle all three audiobooks $15.99',
+      bundlePrice: '$15',
+      bundleLabel: 'Bundle all three audiobooks $15',
       bundleNote: 'Includes all three: Before Our Water Breaks, After Our Water Breaks and The Water Has Broken.',
       items: []
     },
@@ -996,6 +999,28 @@
     fillBuyExtras(book);
     // Free Book 1 email box (Still Pimpin Book 1 only)
     (function () { var fs = document.getElementById('freeSignupBook'); if (fs) fs.hidden = (book.slug !== 'still-pimpin'); })();
+    // Next-book links (approved by Eric, 2026-12-22)
+    (function () {
+      var nb = document.getElementById('nextBookLink');
+      if (!nb) return;
+      var links = {
+        'still-pimpin': { label: 'Already got Book One? Hear Bloodline, Book Two.', href: 'audiobook.html?slug=bloodline', ext: false },
+        'bloodline': { label: 'Already own Bloodline? Go to Book Three.', href: 'https://payhip.com/b/MG70y', ext: true }
+      };
+      var l = links[book.slug];
+      if (!l) return;
+      var a = document.createElement('a');
+      a.href = l.href;
+      a.textContent = l.label;
+      if (l.ext) { a.target = '_blank'; a.rel = 'noopener'; }
+      nb.appendChild(a);
+      if (book.slug === 'bloodline') {
+        // Keep the buy button first: place the link after the buy bar and store links.
+        var extra = document.getElementById('buyBarExtra');
+        (extra || document.getElementById('buyBar')).insertAdjacentElement('afterend', nb);
+      }
+      nb.hidden = false;
+    })();
 
     document.getElementById('trackSeries').textContent = book.shortTitle || book.title;
     if (hasSample) {
