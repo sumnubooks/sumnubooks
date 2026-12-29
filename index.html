@@ -2013,7 +2013,7 @@ function renderFictionBooks() {
   host.dataset.ready = '1';
   const books = ((window.SUMNU_DATA || {}).books || []).filter(b => !NF_BOOK_IDS.includes(b.id));
   host.innerHTML = books.map(b => `
-    <a class="card-tile nf-book" href="books.html" data-type="book" data-book="${b.id}" aria-label="${b.title} on the Books page">
+    <a class="card-tile nf-book" href="books.html#${b.id}" data-type="book" data-book="${b.id}" aria-label="${b.title} on the Books page">
       <div class="card-cover"><img src="${b.cover}" alt="${b.alt || (b.title + ' cover')}" loading="lazy" decoding="async" width="400" height="600"></div>
       <div class="card-copy">
         <div class="card-title">${b.shortTitle || b.title}</div>
