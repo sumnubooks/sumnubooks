@@ -154,11 +154,12 @@ window.SUMNU_DATA={
       "id": "book13",
       "title": "BEYOND THE ICE",
       "desc": "Past the frozen edge of the known world, something was never supposed to be found. A survival thriller packed with tension and discovery.",
+      "price": "$6.99",
       "genre": "Thriller",
       "seriesLine": "The Southern Threshold, Book Three",
       "formats": ["Paperback", "Kindle"],
       "cover": "images/books/beyond-the-ice-20261111.webp",
-      "buyUrl": "https://www.amazon.com/stores/E.-D.-Lewis/author/B01BD7L2WI/allbooks?shoppingPortalEnabled=true&ccs_id=96351533-d68e-488b-a324-b9fc2ba66eab&utm_source=sumnubooks&utm_medium=site&utm_campaign=author-store"
+      "buyUrl": "https://www.amazon.com/dp/B0HQY1SX8R?utm_source=sumnubooks&utm_medium=site&utm_campaign=beyond-the-ice"
     },
     {
       "id": "book14",
