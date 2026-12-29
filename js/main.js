@@ -145,18 +145,53 @@ ${b.audioSample ? `            <div style="display:none; margin-top:10px;" data-
       `;
     }
 
+    function isPhoneBooks() {
+      return window.matchMedia('(max-width: 760px)').matches;
+    }
+
+    function scrollOpenedBookPanel(card) {
+      if (!card || !card.isConnected || !card.classList.contains('panel-open') || !isPhoneBooks()) return;
+      const meta = qs('.book-detail-meta', card);
+      const actions = qs('.book-detail-actions', card);
+      if (!meta || !actions) return;
+      const primary = qs('.btn-primary', actions) || qs('.btn', actions);
+      const topGap = 12;
+      const bottomGap = 18;
+      const cardTop = card.getBoundingClientRect().top;
+      let delta = cardTop - topGap;
+      const buyBottom = (primary || actions).getBoundingClientRect().bottom - delta;
+      if (buyBottom > window.innerHeight - bottomGap) {
+        delta += buyBottom - (window.innerHeight - bottomGap);
+      }
+      const priceTop = meta.getBoundingClientRect().top - delta;
+      if (priceTop < topGap) delta -= (topGap - priceTop);
+      if (Math.abs(delta) > 1) {
+        window.scrollTo({ top: Math.max(0, window.scrollY + delta), left: 0, behavior: 'instant' });
+      }
+    }
+
+    function scheduleOpenedBookScroll(card) {
+      if (!card || !isPhoneBooks()) return;
+      const run = () => scrollOpenedBookPanel(card);
+      run();
+      requestAnimationFrame(() => requestAnimationFrame(run));
+      const img = qs('.book-cover-wrap img', card);
+      if (img && !img.complete) img.addEventListener('load', run, { once: true });
+      window.setTimeout(run, 80);
+      window.setTimeout(run, 280);
+    }
+
     function openBookFromHash() {
       const id = (location.hash || '').replace(/^#/, '');
       if (!/^book\d+$/.test(id)) return;
       const bookCard = qs(`[data-book="${id}"]`);
       if (!bookCard) return;
       closeAllPanels();
-      const phone = window.matchMedia('(max-width: 760px)').matches;
-      bookCard.scrollIntoView({ block: phone ? 'start' : 'center' });
       bookCard.classList.add('panel-open');
       const panel = qs('[data-book-panel]', bookCard);
       if (panel) panel.style.transform = 'translateY(0)';
-      if (phone) bookCard.scrollIntoView({ block: 'start' });
+      if (isPhoneBooks()) scheduleOpenedBookScroll(bookCard);
+      else bookCard.scrollIntoView({ block: 'center' });
     }
 
     function draw() {
@@ -186,9 +221,7 @@ ${b.audioSample ? `            <div style="display:none; margin-top:10px;" data-
             card.classList.add('panel-open');
             const panel = qs('[data-book-panel]', card);
             if (panel) panel.style.transform = 'translateY(0)';
-            if (window.matchMedia('(max-width: 760px)').matches) {
-              card.scrollIntoView({ block: 'start', behavior: 'smooth' });
-            }
+            scheduleOpenedBookScroll(card);
           }
         });
       });
