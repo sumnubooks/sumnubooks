@@ -88,7 +88,7 @@
     function relatedLinksHtml(b) {
       const links = Array.isArray(b.relatedLinks) ? b.relatedLinks : [];
       if (!links.length) return '';
-      return `<div class="book-detail-desc">${links.map(l => {
+      return `<div class="book-detail-desc book-detail-related">${links.map(l => {
         const href = escapeHtml(l.href || '');
         const ext = /^(https?:)?\/\//i.test(l.href || '');
         const extra = ext ? ' target="_blank" rel="noopener"' : '';
@@ -117,10 +117,10 @@
           <div class="book-detail-panel" data-book-panel="${b.id}">
             <button class="book-close-btn" data-book-close="${b.id}" aria-label="Close">✕ Back</button>
             <div class="book-detail-title">${escapeHtml(b.shortTitle || b.title)}</div>
-            ${b.seriesLine ? `<div class="book-detail-desc"><em>${escapeHtml(b.seriesLine)}</em></div>` : ''}
+            ${b.seriesLine ? `<div class="book-detail-desc book-detail-series"><em>${escapeHtml(b.seriesLine)}</em></div>` : ''}
             ${relatedLinksHtml(b)}
-            ${b.tagline ? `<div class="book-detail-desc"><em>${escapeHtml(b.tagline)}</em></div>` : ''}
-            <div class="book-detail-desc" style="white-space:pre-line;">${escapeHtml(b.desc)}</div>
+            ${b.tagline ? `<div class="book-detail-desc book-detail-tagline"><em>${escapeHtml(b.tagline)}</em></div>` : ''}
+            <div class="book-detail-desc book-detail-blurb" style="white-space:pre-line;">${escapeHtml(b.desc)}</div>
             <div class="book-detail-meta">
               <span class="pill">${genreIcon} ${escapeHtml(genreLabel)}</span>
               ${b.audiobookBuyUrl && b.audiobookPrice ? `<span class="price">${escapeHtml(b.audiobookPrice)}</span>` : (b.comingSoon ? '<span class="pill">🔜 Coming Soon</span>' : `<span class="price">${escapeHtml(b.price || '')}</span>`)}
@@ -151,10 +151,12 @@ ${b.audioSample ? `            <div style="display:none; margin-top:10px;" data-
       const bookCard = qs(`[data-book="${id}"]`);
       if (!bookCard) return;
       closeAllPanels();
-      bookCard.scrollIntoView({ block: 'center' });
+      const phone = window.matchMedia('(max-width: 760px)').matches;
+      bookCard.scrollIntoView({ block: phone ? 'start' : 'center' });
       bookCard.classList.add('panel-open');
       const panel = qs('[data-book-panel]', bookCard);
       if (panel) panel.style.transform = 'translateY(0)';
+      if (phone) bookCard.scrollIntoView({ block: 'start' });
     }
 
     function draw() {
@@ -184,6 +186,9 @@ ${b.audioSample ? `            <div style="display:none; margin-top:10px;" data-
             card.classList.add('panel-open');
             const panel = qs('[data-book-panel]', card);
             if (panel) panel.style.transform = 'translateY(0)';
+            if (window.matchMedia('(max-width: 760px)').matches) {
+              card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+            }
           }
         });
       });

@@ -300,6 +300,99 @@
     /* Hide old product-body since we use the panel now */
     .book-card .product-body { display: none !important; }
     .book-card .product-media { display: none !important; }
+
+    /* Phone: opened panel was trapped inside one 2-col cover tile.
+       Expand that card across the grid and lay the details out in
+       normal flow so price and buy buttons are easy to see. Desktop
+       and the closed cover grid stay unchanged. */
+    @media (max-width: 760px) {
+      .page-books .book-card {
+        scroll-margin-top: 80px;
+      }
+      .page-books .book-card.panel-open {
+        grid-column: 1 / -1;
+        aspect-ratio: auto;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        cursor: default;
+        transform: none;
+      }
+      .page-books .book-card.panel-open:hover,
+      .page-books .book-card.panel-open:active {
+        transform: none;
+      }
+      .page-books .book-card.panel-open .book-cover-wrap {
+        width: min(38vw, 148px);
+        height: auto;
+        aspect-ratio: 2 / 3;
+        margin: 14px auto 0;
+        flex: none;
+      }
+      .page-books .book-card.panel-open .book-cover-wrap img {
+        height: 100%;
+        border-radius: 10px;
+      }
+      .page-books .book-card.panel-open .book-detail-panel {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        transform: none !important;
+        max-height: none;
+        overflow: visible;
+        border-radius: 0;
+        padding: 16px 16px 18px;
+        display: flex;
+        flex-direction: column;
+      }
+      .page-books .book-card.panel-open .book-close-btn {
+        order: 1;
+        align-self: flex-start;
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+      .page-books .book-card.panel-open .book-detail-title {
+        order: 2;
+        font-size: 1.2rem;
+        letter-spacing: .04em;
+        margin-bottom: 8px;
+      }
+      .page-books .book-card.panel-open .book-detail-series,
+      .page-books .book-card.panel-open .book-detail-tagline {
+        order: 3;
+        font-size: 16px;
+      }
+      .page-books .book-card.panel-open .book-detail-meta {
+        order: 4;
+        margin: 4px 0 12px;
+      }
+      .page-books .book-card.panel-open .book-detail-actions {
+        order: 5;
+        gap: 10px;
+      }
+      .page-books .book-card.panel-open .book-detail-actions .btn {
+        min-height: 48px;
+        font-size: 16px;
+        padding: 12px 14px;
+      }
+      .page-books .book-card.panel-open [data-audio-wrap] {
+        order: 6;
+      }
+      .page-books .book-card.panel-open .book-detail-related,
+      .page-books .book-card.panel-open .book-detail-blurb {
+        order: 7;
+        font-size: 16px;
+      }
+      .page-books .book-card.panel-open .book-detail-related a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+      }
+    }
   </style>
   <style>
     /* The Echo: Origins paperback mockup strip */
@@ -337,6 +430,12 @@
     letter-spacing: .02em !important;
     text-align: center !important;
     overflow-wrap: break-word;
+  }
+  /* Beat mobile.css compact .price sizing: that :is() list includes an ID selector. */
+  @media (max-width: 760px) {
+    html body.page-books #top .book-card.panel-open .book-detail-meta .price:not(#sb-x) {
+      font-size: max(16px, 1.15rem) !important;
+    }
   }
 </style>
 <script src="/js/analytics.js" defer></script>
